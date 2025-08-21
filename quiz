@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste de Memória</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #333;
+    }
+    button {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .step {
+      display: none;
+    }
+    .step.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Etapas de anamneses -->
+    <div class="step active" id="step1">
+      <h2>Você já ficou constrangido por esquecer o nome de alguém logo após ser apresentado?</h2>
+      <button onclick="nextStep()">Sim, já aconteceu comigo</button>
+    </div>
+
+    <div class="step" id="step2">
+      <h2>Você sente que sua memória anda pior do que antes, mesmo em tarefas simples?</h2>
+      <button onclick="nextStep()">Sim, sinto isso</button>
+    </div>
+
+    <div class="step" id="step3">
+      <h2>Já teve dificuldade de lembrar onde guardou algo importante, como a chave ou o celular?</h2>
+      <button onclick="nextStep()">Sim, várias vezes</button>
+    </div>
+
+    <div class="step" id="step4">
+      <h2>Gostaria de testar sua memória agora e descobrir em que nível ela está?</h2>
+      <button onclick="startGame()">Quero começar o teste</button>
+    </div>
+
+    <!-- Placeholder do jogo -->
+    <div class="step" id="gameStep">
+      <h2>Carregando o jogo...</h2>
+      <p>(Aqui você vai inserir a lógica/imagens do jogo depois)</p>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = 1;
+
+    function nextStep() {
+      document.getElementById("step" + currentStep).classList.remove("active");
+      currentStep++;
+      document.getElementById("step" + currentStep).classList.add("active");
+    }
+
+    function startGame() {
+      document.getElementById("step4").classList.remove("active");
+      document.getElementById("gameStep").classList.add("active");
+      // Aqui você vai inserir a função para iniciar o jogo real
+    }
+  </script>
+</body>
+</html>
